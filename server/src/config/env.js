@@ -68,7 +68,7 @@ export const env = {
     secure: toBool(process.env.SMTP_SECURE, false),
     user: (process.env.SMTP_USER || '').trim(),
     pass: (process.env.SMTP_PASS || '').trim(),
-    from: (process.env.SMTP_FROM || 'Profnix Global <no-reply@profnix.example>').trim(),
+    from: (process.env.SMTP_FROM || 'Profnix Global <support@profnixglobal.uk>').trim(),
     recipient: (process.env.CONTACT_RECIPIENT_EMAIL || '').trim()
   },
 

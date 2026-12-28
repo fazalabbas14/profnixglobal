@@ -42,6 +42,7 @@ export async function saveConsultation(payload, meta = {}) {
       await transport.sendMail({
         from: env.smtp.from,
         to: env.smtp.recipient,
+        replyTo: record.email,
         subject: `[Profnix Global Consultation] ${record.topic} — ${record.fullName} (${referenceId})`,
         text: [
           `Reference ID: ${referenceId}`,

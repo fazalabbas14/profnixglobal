@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/index.js",
+    "dev": "node --watch --watch-path=src src/index.js",
     "start": "node src/index.js",
     "check": "node --check src/index.js && node --check src/services/marketService.js && node --check src/routes/markets.js && node --check src/routes/contact.js"
   },

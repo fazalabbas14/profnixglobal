@@ -120,7 +120,31 @@ npm run dev:client
    ```
    Output is generated in `client/dist/`.
 
-2. **Set production environment variables on your host:**
+2. **Configure Hostinger SMTP for the consultation form:**
+
+   Copy `.env.example` to `.env` in the project root, then set the email values:
+
+   ```env
+   SMTP_HOST=smtp.hostinger.com
+   SMTP_PORT=465
+   SMTP_SECURE=true
+   SMTP_USER=support@profnixglobal.uk
+   SMTP_PASS=your_hostinger_mailbox_password
+   SMTP_FROM="Profnix Global <support@profnixglobal.uk>"
+   CONTACT_RECIPIENT_EMAIL=support@profnixglobal.uk
+   ```
+
+   `SMTP_USER` is the full mailbox address. `SMTP_PASS` is the password for the
+   `support@profnixglobal.uk` mailbox in Hostinger Business Email. It is not your
+   Hostinger hPanel account password. Add the mailbox password only to the local
+   `.env` file or your production host's encrypted environment-variable settings;
+   never commit `.env` or place the password in frontend/client code.
+
+   Hostinger's SMTP service normally uses `smtp.hostinger.com` on port `465` with
+   SSL (`SMTP_SECURE=true`). If your Hostinger dashboard displays a different
+   SMTP host or port, use the values shown there.
+
+3. **Set the remaining production environment variables on your host:**
    ```env
    NODE_ENV=production
    PORT=5000
@@ -128,16 +152,17 @@ npm run dev:client
    TRUST_PROXY=true
    TWELVE_DATA_API_KEY=your_key
    FINNHUB_API_KEY=your_key
-   SMTP_HOST=smtp.yourprovider.com
-   SMTP_USER=your_user
-   SMTP_PASS=your_password
-   CONTACT_RECIPIENT_EMAIL=desk@yourdomain.com
    ```
 
-3. **Start the Express server** (serves both `/api/*` and the built `client/dist` SPA):
+4. **Start the Express server** (serves both `/api/*` and the built `client/dist` SPA):
    ```bash
    npm start
    ```
 
-4. **Database note:** Consultation submissions default to a gitignored JSONL file (`server/data/submissions.jsonl`). For multi-instance or ephemeral container hosting, replace `server/src/services/consultationStore.js` with your PostgreSQL/CRM adapter using `DATABASE_URL`.
-5. **TLS / Reverse Proxy:** Terminate HTTPS in front of Express (Nginx, Cloudflare, Caddy, or managed PaaS) and ensure proxy buffering is disabled for `/api/markets/stream` (`X-Accel-Buffering: no` is already sent by Express).
+5. **Test a submission:** Open the Contact page, submit the form, and confirm that
+   `support@profnixglobal.uk` receives an email containing the reference ID,
+   submitter details, topic, preferred contact window, and message. The email's
+   Reply-To address is the submitter's email address.
+
+6. **Database note:** Consultation submissions default to a gitignored JSONL file (`server/data/submissions.jsonl`). For multi-instance or ephemeral container hosting, replace `server/src/services/consultationStore.js` with your PostgreSQL/CRM adapter using `DATABASE_URL`.
+7. **TLS / Reverse Proxy:** Terminate HTTPS in front of Express (Nginx, Cloudflare, Caddy, or managed PaaS) and ensure proxy buffering is disabled for `/api/markets/stream` (`X-Accel-Buffering: no` is already sent by Express).
