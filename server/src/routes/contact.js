@@ -61,7 +61,9 @@ contactRouter.post('/', contactLimiter, async (req, res, next) => {
       referenceId: result.referenceId,
       submittedAt: result.submittedAt,
       emailDispatched: result.emailDispatched,
-      message: 'Your consultation request has been logged securely. Our desk will respond within one business day.'
+      message: result.emailDispatched
+        ? 'Your consultation request has been emailed to our support desk. Our team will respond within one business day.'
+        : 'Your consultation request was saved, but an email notification could not be sent. Please contact support@profnixglobal.uk directly.'
     });
   } catch (err) {
     next(err);

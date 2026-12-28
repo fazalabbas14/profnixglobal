@@ -7,7 +7,7 @@ import { logger } from '../utils/logger.js';
 
 let mailer = null;
 function getMailer() {
-  if (!env.smtp.host || !env.smtp.recipient) return null;
+  if (!env.smtp.host || !env.smtp.recipient || (env.smtp.user && !env.smtp.pass)) return null;
   if (!mailer) {
     mailer = nodemailer.createTransport({
       host: env.smtp.host,
@@ -42,7 +42,8 @@ export async function saveConsultation(payload, meta = {}) {
       await transport.sendMail({
         from: env.smtp.from,
         to: env.smtp.recipient,
-        subject: `[Profnix Global Consultation] ${record.topic} — ${record.fullName} (${referenceId})`,
+        subject: `[Profnix Global Consultation] ${record.topic} (${referenceId})`,
+        replyTo: { name: record.fullName, address: record.email },
         text: [
           `Reference ID: ${referenceId}`,
           `Submitted At: ${record.submittedAt}`,

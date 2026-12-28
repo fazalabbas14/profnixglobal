@@ -63,13 +63,13 @@ export const env = {
   finnhubTier: normalizeTier(process.env.FINNHUB_TIER, 'delayed'),
 
   smtp: {
-    host: (process.env.SMTP_HOST || '').trim(),
-    port: toInt(process.env.SMTP_PORT, 587, 1),
-    secure: toBool(process.env.SMTP_SECURE, false),
-    user: (process.env.SMTP_USER || '').trim(),
+    host: (process.env.SMTP_HOST || 'smtp.hostinger.com').trim(),
+    port: toInt(process.env.SMTP_PORT, 465, 1),
+    secure: toBool(process.env.SMTP_SECURE, true),
+    user: (process.env.SMTP_USER || 'support@profnixglobal.uk').trim(),
     pass: (process.env.SMTP_PASS || '').trim(),
-    from: (process.env.SMTP_FROM || 'Profnix Global <no-reply@profnix.example>').trim(),
-    recipient: (process.env.CONTACT_RECIPIENT_EMAIL || '').trim()
+    from: (process.env.SMTP_FROM || 'Profnix Global <support@profnixglobal.uk>').trim(),
+    recipient: (process.env.CONTACT_RECIPIENT_EMAIL || 'support@profnixglobal.uk').trim()
   },
 
   submissionsFile: path.resolve(

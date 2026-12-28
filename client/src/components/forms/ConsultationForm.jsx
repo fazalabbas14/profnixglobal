@@ -97,10 +97,18 @@ export function ConsultationForm({ defaultTopic = 'Account Consultation' }) {
   if (confirmation) {
     return (
       <div className="card" style={{ padding: 34 }}>
-        <div className="icon-box" style={{ background: 'var(--status-live-bg)', color: 'var(--status-live)' }}>
-          <CheckCircle2 size={24} />
+        <div
+          className="icon-box"
+          style={{
+            background: confirmation.emailDispatched ? 'var(--status-live-bg)' : '#fef9ec',
+            color: confirmation.emailDispatched ? 'var(--status-live)' : '#6b4f12'
+          }}
+        >
+          {confirmation.emailDispatched ? <CheckCircle2 size={24} /> : <AlertCircle size={24} />}
         </div>
-        <h3 style={{ fontSize: '1.5rem' }}>Consultation Request Received</h3>
+        <h3 style={{ fontSize: '1.5rem' }}>
+          {confirmation.emailDispatched ? 'Consultation Request Emailed' : 'Request Saved — Email Not Sent'}
+        </h3>
         <p style={{ marginTop: 10, color: 'var(--ink-secondary)' }}>
           {confirmation.message}
         </p>

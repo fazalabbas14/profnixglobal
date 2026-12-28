@@ -120,7 +120,7 @@ npm run dev:client
    ```
    Output is generated in `client/dist/`.
 
-2. **Set production environment variables on your host:**
+2. **Set production environment variables on your host.** For Hostinger, use its SMTP server and your mailbox password:
    ```env
    NODE_ENV=production
    PORT=5000
@@ -128,11 +128,15 @@ npm run dev:client
    TRUST_PROXY=true
    TWELVE_DATA_API_KEY=your_key
    FINNHUB_API_KEY=your_key
-   SMTP_HOST=smtp.yourprovider.com
-   SMTP_USER=your_user
-   SMTP_PASS=your_password
-   CONTACT_RECIPIENT_EMAIL=desk@yourdomain.com
+   SMTP_HOST=smtp.hostinger.com
+   SMTP_PORT=465
+   SMTP_SECURE=true
+   SMTP_USER=support@profnixglobal.uk
+   SMTP_PASS=your-Hostinger-mailbox-password
+   SMTP_FROM="Profnix Global <support@profnixglobal.uk>"
+   CONTACT_RECIPIENT_EMAIL=support@profnixglobal.uk
    ```
+   Add these values in your hosting provider's server-side environment/secrets settings (or a local, untracked root `.env` for development), then restart/redeploy the backend. Store `SMTP_PASS` as a secret; do not put it in frontend variables or commit it. Submissions are also saved to the server's JSONL file; the success screen confirms whether SMTP accepted the notification, and failed/missing SMTP configuration is surfaced to the visitor.
 
 3. **Start the Express server** (serves both `/api/*` and the built `client/dist` SPA):
    ```bash

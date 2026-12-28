@@ -5,7 +5,7 @@
 
 export const BRAND_CONTACT = {
   companyName: 'Profnix Global',
-  email: 'support@profnix.com',
+  email: 'support@profnixglobal.uk',
   phone: '+44 7536 641612',
   addressLine1: '84 Eccleston Square',
   addressLine2: 'London, SW1V 1PX, United Kingdom',
